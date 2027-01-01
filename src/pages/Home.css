@@ -238,6 +238,7 @@
 }
 
 @media (max-width: 900px) {
+  .countdown-wrap { grid-template-columns: 1fr; gap: 40px; }
   .blog-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {

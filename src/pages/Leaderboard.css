@@ -78,7 +78,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
   margin-bottom: 40px;
 }
 
@@ -172,4 +172,10 @@
   .points-grid { grid-template-columns: 1fr 1fr; }
   .lb-table th:nth-child(5), .lb-table td:nth-child(5),
   .lb-table th:nth-child(6), .lb-table td:nth-child(6) { display: none; }
+}
+
+@media (max-width: 480px) {
+  .lb-podium { gap: 8px; }
+  .podium-card { flex: 1; min-width: 0; }
+  .podium-block, .podium-block-1 { width: 100%; }
 }

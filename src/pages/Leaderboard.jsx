@@ -3,9 +3,9 @@ import './Leaderboard.css';
 
 const allMembers = [
   { rank: 1,  name: 'Karthik Rajan',   dept: 'CSE · 4th Year', points: 2850, events: 18, contests: 24, badge: '👑', level: 'Legend' },
-  { rank: 2,  name: 'Arjun Sharma',    dept: 'CSE · 4th Year', points: 2640, events: 16, contests: 20, badge: '🥇', level: 'Expert' },
-  { rank: 3,  name: 'Priya Nair',      dept: 'IT · 3rd Year',  points: 2410, events: 15, contests: 18, badge: '🥈', level: 'Expert' },
-  { rank: 4,  name: 'Rahul Kumar',     dept: 'CSE · 4th Year', points: 2190, events: 14, contests: 15, badge: '🥉', level: 'Advanced' },
+  { rank: 2,  name: 'Arjun Sharma',    dept: 'CSE · 4th Year', points: 2640, events: 16, contests: 20, badge: '🥈', level: 'Expert' },
+  { rank: 3,  name: 'Priya Nair',      dept: 'IT · 3rd Year',  points: 2410, events: 15, contests: 18, badge: '🥉', level: 'Expert' },
+  { rank: 4,  name: 'Rahul Kumar',     dept: 'CSE · 4th Year', points: 2190, events: 14, contests: 15, badge: '⭐', level: 'Advanced' },
   { rank: 5,  name: 'Vikas Singh',     dept: 'CSE · 3rd Year', points: 1980, events: 13, contests: 14, badge: '⭐', level: 'Advanced' },
   { rank: 6,  name: 'Sneha Patel',     dept: 'ECE · 3rd Year', points: 1750, events: 12, contests: 11, badge: '⭐', level: 'Advanced' },
   { rank: 7,  name: 'Ananya Iyer',     dept: 'IT · 2nd Year',  points: 1520, events: 10, contests: 9,  badge: '🔥', level: 'Intermediate' },

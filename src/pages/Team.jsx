@@ -1,14 +1,15 @@
+import { Link } from 'react-router-dom';
 import './Team.css';
 
 const teamMembers = [
-  { name: 'Arjun', role: 'President', dept: 'CSE · 4th Year', initials: 'AS', color: '#2bbc8a', bio: 'Full-stack dev, competitive programmer, GSoC 2024 contributor.' },
-  { name: 'subu', role: 'Vice President', dept: 'IT · 3rd Year', initials: 'PN', color: '#a8ff78', bio: 'ML enthusiast. Intern at Google. Loves teaching DSA.' },
-  { name: 'Yoha', role: 'Technical Lead', dept: 'CSE · 4th Year', initials: 'RK', color: '#ffcc44', bio: 'Backend engineer. Built 3 full-stack products. Open source contributor.' },
-  { name: 'Thaimalar', role: 'Events Coordinator', dept: 'ECE · 3rd Year', initials: 'SP', color: '#ff8c42', bio: 'Organizes hackathons and workshops. Placement cell coordinator.' },
-  { name: 'Theeju', role: 'DSA Lead', dept: 'CSE · 4th Year', initials: 'KR', color: '#c084fc', bio: 'Codeforces Expert. Solved 1000+ problems. Loves graph theory.' },
-  { name: 'Thanishta', role: 'Design Lead', dept: 'IT · 2nd Year', initials: 'AI', color: '#67e8f9', bio: 'UI/UX designer and front-end developer. Figma wizard.' },
-  { name: 'tamilarasi', role: 'ML/AI Lead', dept: 'CSE · 3rd Year', initials: 'VS', color: '#f87171', bio: 'Kaggle competitor. Research paper published. PyTorch expert.' },
-  { name: 'vini', role: 'Outreach Manager', dept: 'MCA · 1st Year', initials: 'DM', color: '#34d399', bio: 'Manages industry connections, alumni network, and sponsorships.' },
+  { name: 'Arjun', role: 'President', dept: 'CSE · 4th Year', color: '#2bbc8a', bio: 'Full-stack dev, competitive programmer, GSoC 2024 contributor.' },
+  { name: 'subu', role: 'Vice President', dept: 'IT · 3rd Year', color: '#a8ff78', bio: 'ML enthusiast. Intern at Google. Loves teaching DSA.' },
+  { name: 'Yoha', role: 'Technical Lead', dept: 'CSE · 4th Year', color: '#ffcc44', bio: 'Backend engineer. Built 3 full-stack products. Open source contributor.' },
+  { name: 'Thaimalar', role: 'Events Coordinator', dept: 'ECE · 3rd Year', color: '#ff8c42', bio: 'Organizes hackathons and workshops. Placement cell coordinator.' },
+  { name: 'Theeju', role: 'DSA Lead', dept: 'CSE · 4th Year', color: '#c084fc', bio: 'Codeforces Expert. Solved 1000+ problems. Loves graph theory.' },
+  { name: 'Thanishta', role: 'Design Lead', dept: 'IT · 2nd Year', color: '#67e8f9', bio: 'UI/UX designer and front-end developer. Figma wizard.' },
+  { name: 'tamilarasi', role: 'ML/AI Lead', dept: 'CSE · 3rd Year', color: '#f87171', bio: 'Kaggle competitor. Research paper published. PyTorch expert.' },
+  { name: 'vini', role: 'Outreach Manager', dept: 'MCA · 1st Year', color: '#34d399', bio: 'Manages industry connections, alumni network, and sponsorships.' },
 ];
 
 export default function Team() {
@@ -28,7 +29,7 @@ export default function Team() {
             {teamMembers.map(m => (
               <div key={m.name} className="member-card">
                 <div className="member-avatar" style={{ '--avatar-color': m.color }}>
-                  {m.initials}
+                  {m.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="member-info">
                   <h3 className="member-name">{m.name}</h3>
@@ -48,9 +49,9 @@ export default function Team() {
           <div className="join-team-cta__icon">🚀</div>
           <h2 className="section-title">Want to join the core team?</h2>
           <p className="section-sub">We recruit every semester. No experience needed — just passion and consistency.</p>
-          <a href="/contact" className="btn btn-primary" style={{marginTop: '24px'}}>
+          <Link to="/contact" className="btn btn-primary" style={{marginTop: '24px'}}>
             Apply Now →
-          </a>
+          </Link>
         </div>
       </section>
     </div>

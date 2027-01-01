@@ -21,6 +21,8 @@ const faqs = [
 
 const EMPTY_FORM = { name: '', email: '', year: '', message: '' };
 
+const hasContent = form => Object.values(form).some(v => v.trim() !== '');
+
 export default function Contact() {
   // Load saved form from localStorage on first render
   const [form, setForm] = useState(() => {
@@ -32,6 +34,8 @@ export default function Contact() {
     }
   });
 
+  const [draftRestored] = useState(() => hasContent(form));
+  const [edited, setEdited] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
   const [openFaq, setOpenFaq] = useState(null);
@@ -39,7 +43,7 @@ export default function Contact() {
 
   // Auto-save to localStorage whenever form changes
   useEffect(() => {
-    if (submitted) return;
+    if (submitted || !edited) return;
     setSaveStatus('saving');
     const timeout = setTimeout(() => {
       try {
@@ -51,7 +55,7 @@ export default function Contact() {
       }
     }, 600); // debounce 600ms
     return () => clearTimeout(timeout);
-  }, [form, submitted]);
+  }, [form, submitted, edited]);
 
   const validate = () => {
     const e = {};
@@ -62,6 +66,7 @@ export default function Contact() {
   };
 
   const handleChange = e => {
+    setEdited(true);
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
     if (errors[e.target.name]) setErrors(err => ({ ...err, [e.target.name]: '' }));
   };
@@ -75,7 +80,15 @@ export default function Contact() {
     setSubmitted(true);
   };
 
-  const hasDraft = Object.values(form).some(v => v.trim() !== '');
+  const hasDraft = hasContent(form);
+
+  // Stop auto-save as well, so the cleared draft is not written straight back.
+  const clearDraft = () => {
+    setEdited(false);
+    setSaveStatus('');
+    setForm(EMPTY_FORM);
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  };
 
   return (
     <div className="contact-page">
@@ -102,7 +115,7 @@ export default function Contact() {
               {!submitted && saveStatus === 'saved' && (
                 <span className="save-status save-status--saved">✅ Draft saved</span>
               )}
-              {!submitted && !saveStatus && hasDraft && (
+              {!submitted && draftRestored && !edited && hasDraft && (
                 <span className="save-status save-status--draft">📝 Draft restored</span>
               )}
             </div>
@@ -112,7 +125,7 @@ export default function Contact() {
                 <div className="contact-success__icon">✅</div>
                 <h3>Message Sent!</h3>
                 <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
-                <button className="btn btn-outline" onClick={() => { setSubmitted(false); setForm(EMPTY_FORM); }}>
+                <button className="btn btn-outline" onClick={() => { setSubmitted(false); clearDraft(); }}>
                   Send Another
                 </button>
               </div>
@@ -175,7 +188,7 @@ export default function Contact() {
                     <button
                       type="button"
                       className="btn btn-outline contact-form__clear"
-                      onClick={() => { setForm(EMPTY_FORM); try { localStorage.removeItem(STORAGE_KEY); } catch {} }}
+                      onClick={clearDraft}
                     >
                       Clear Draft
                     </button>
