@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import CountdownTimer from '../components/CountdownTimer';
 import EventCard from '../components/EventCard';
 import './Home.css';
@@ -42,6 +42,7 @@ const stats = [
 ];
 
 export default function Home() {
+  const navigate = useNavigate();
   const hackathonDate = '2025-02-15T09:00:00';
 
   // Feature 1: Blog upvote/downvote — persisted in localStorage
@@ -132,7 +133,7 @@ export default function Home() {
           </div>
           <div className="home-events__grid">
             {upcomingEvents.map(e => (
-              <EventCard key={e.title} {...e} />
+              <EventCard key={e.title} {...e} onRegister={() => navigate('/events')} />
             ))}
           </div>
         </div>

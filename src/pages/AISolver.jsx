@@ -35,10 +35,12 @@ export default function AISolver() {
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const bottomRef = useRef(null);
+  const messagesRef = useRef(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll only the chat box. scrollIntoView would also move the whole page on load.
+    const box = messagesRef.current;
+    box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
   }, [messages, loading]);
 
   const sendMessage = async (text) => {
@@ -149,7 +151,7 @@ Be encouraging and supportive — many students are beginners.`,
               </button>
             </div>
 
-            <div className="ai-messages">
+            <div className="ai-messages" ref={messagesRef}>
               {messages.map((m, i) => <Message key={i} msg={m} />)}
               {loading && (
                 <div className="msg msg--assistant">
@@ -162,7 +164,6 @@ Be encouraging and supportive — many students are beginners.`,
                   </div>
                 </div>
               )}
-              <div ref={bottomRef} />
             </div>
 
             <div className="ai-input-area">

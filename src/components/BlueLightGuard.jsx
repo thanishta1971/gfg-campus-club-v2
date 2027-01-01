@@ -7,11 +7,9 @@ export default function BlueLightGuard() {
   const [filterOn, setFilterOn] = useState(false);
   const [breakVisible, setBreakVisible] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(SESSION_MINUTES * 60);
-  const [dismissed, setDismissed] = useState(false);
 
   // Countdown timer
   useEffect(() => {
-    if (dismissed) return;
     const interval = setInterval(() => {
       setSecondsLeft(s => {
         if (s <= 1) {
@@ -22,7 +20,7 @@ export default function BlueLightGuard() {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [dismissed]);
+  }, []);
 
   const mins = Math.floor(secondsLeft / 60);
   const secs = String(secondsLeft % 60).padStart(2, '0');

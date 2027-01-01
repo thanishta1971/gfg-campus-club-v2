@@ -154,7 +154,7 @@
   flex-direction: column;
   gap: 20px;
   scrollbar-width: thin;
-  scrollbar-color: var(--dim) transparent;
+  scrollbar-color: var(--text-dim) transparent;
 }
 
 .msg {
